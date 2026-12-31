@@ -206,6 +206,24 @@
     "inference_sha256": "d106144a2e7a96567ab12d1d26b09791dd2f24e8249a61d70e0234af54193254",
     "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
   },
+  "pure_pin/obv2_inc10_freeze_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 100,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "296dd18f8b88f128808427f0341b626ad2100299ba76aed4352fa241f3345f18",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
   "pure_pin/obv2_inc10_ham_s1993": {
     "dataset": "omnibenchmarkv2",
     "tasks": 100,
@@ -222,6 +240,42 @@
     "scale": 0.1,
     "tensor_count": 171,
     "inference_sha256": "8d35b570e7880b99d932eaf5dcfb1133da7e857ce9a65511c62533a2c66973fe",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_inc10_uniform_a05_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 100,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "963827242c9f125b3a89250b6fbb501f183dae9d57ea81f926973fe464a3053f",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_inc10_unrestricted_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 100,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "00ce70a251d407f3c32b78c4690e6892068373e56547eff89a1919c1a72f9b57",
     "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
   },
   "pin_care/cifar100_inc10_s1993": {

@@ -1,6 +1,16 @@
 # Supported checkpoints
 
-Use the full run ID with `--run`. All models use seed 1993. The names preserve the original PIN experiment IDs. Weights are supplied separately as a single flat PyTorch state dictionary or two disjoint parts. The loader checks the merged tensors against [models.json](models.json) and uses the saved [class labels](labels/).
+Use the full run ID with `--run`. All models use seed 1993. The names preserve the original PIN experiment IDs. The loader checks every inference tensor against [models.json](models.json) and uses the saved [class labels](labels/).
+
+## Weight files
+
+Use one of the following formats with `--checkpoint`.
+
+- **Analytical models** accept the original flat state dictionary (`Last_check_point.pth` or `checkpoint.pth`). The loader checks the shapes and data types of the training matrices `R` and `normal_fc.weight` before excluding them from inference.
+- **CARE models** use the flat weights from `latest_model.pth`. A nested training snapshot with optimizer state is unsupported.
+- **Inference exports** can be a single flat state dictionary or a pair of files with disjoint tensor names. For a pair, supply the shared file and the run-specific file together.
+
+The loader requires an exact fingerprint match for the selected run. Renaming a file does not change its fingerprint.
 
 ## Analytical classifiers
 
@@ -18,9 +28,12 @@ The independent banks read the inputs to all twelve transformer blocks. The shar
 | `pure_pin/obv2_b100inc3_uniform_a05_s1993` | OmniBenchmark-1K | 301 | Shared, block input |
 | `pure_pin/obv2_b100inc3_uniform_a075_s1993` | OmniBenchmark-1K | 301 | Shared, block input |
 | `pure_pin/obv2_b100inc3_unrestricted_s1993` | OmniBenchmark-1K | 301 | Shared, block input |
+| `pure_pin/obv2_inc10_freeze_s1993` | OmniBenchmark-1K | 100 | Shared, block input |
 | `pure_pin/obv2_inc10_ham_s1993` | OmniBenchmark-1K | 100 | Shared, block input |
+| `pure_pin/obv2_inc10_uniform_a05_s1993` | OmniBenchmark-1K | 100 | Shared, block input |
+| `pure_pin/obv2_inc10_unrestricted_s1993` | OmniBenchmark-1K | 100 | Shared, block input |
 
-The six 301-task `pure_pin` runs are controls for the memory update rule. They share the same inference architecture.
+The `freeze`, `uniform` and `unrestricted` variants are controls for the memory update rule. Within each task schedule they share the same inference architecture.
 
 ## CARE
 

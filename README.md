@@ -9,14 +9,14 @@ S2LMem uses short-term memory to learn new classes and long-term memory to retai
 
 ## Checkpoint-backed inference
 
-This release supports **27 archived checkpoints** from the earlier PIN experiments. Of these, 26 retrieve 32 values per token and one is a memory-disabled control. The paper's main experiments use 16. The diagram shows the complete method, including training. The code covers inference, evaluation and replay of protected key selections.
+This release supports **30 archived checkpoints** from the earlier PIN experiments. Of these, 29 retrieve 32 values per token and one is a memory-disabled control. The paper's main experiments use 16. The diagram shows the complete method, including training. The code covers inference, evaluation and replay of protected key selections.
 
 | Model family | Datasets | Tasks | Checkpoints |
 | --- | --- | --- | ---: |
 | CARE with shared memory | CIFAR-100, ImageNet-A, ImageNet-R, ObjectNet, OmniBenchmark, OmniBenchmark-1K | 10–301 | 15 |
 | CARE control without memory | OmniBenchmark-1K | 301 | 1 |
 | Analytical classifier with independent banks | ImageNet-A, ImageNet-R, ObjectNet | 50 | 3 |
-| Analytical classifier with a shared bank | OmniBenchmark-1K | 100, 301 | 8 |
+| Analytical classifier with a shared bank | OmniBenchmark-1K | 100, 301 | 11 |
 
 See the [run list](checkpoints/README.md) for the exact model IDs, memory layouts and evaluation modes. The [model index](checkpoints/models.json) contains the tensor fingerprints and class-order checksums.
 
@@ -33,7 +33,7 @@ Run the offline tests with `python -m unittest discover -s tests`. They use synt
 
 ## Inference
 
-Weights are not included. Replace `/path/to/model.pth` with the matching inference export. For split exports, pass both local files after `--checkpoint`, for example `--checkpoint /path/to/shared.pth /path/to/run.pth`.
+Weights are not included. Replace `/path/to/model.pth` with a [matching local checkpoint](checkpoints/README.md#weight-files). For split exports, pass both files together as `--checkpoint /path/to/shared.pth /path/to/run.pth`.
 
 **Check a model** without downloading a backbone or dataset.
 
@@ -77,7 +77,9 @@ The [replay](verify_protection.py) checks the order and identity of the recorded
 
 ## Verification
 
-For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 27 comparisons matched exactly on CPU. For both CIFAR-100 models we checked all labels and input batches in the saved class order, compared GPU scores on one image per class and ran the full evaluation above.
+For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 30 comparisons matched exactly on CPU. The 11 analytical runs with split exports also gave identical scores when loaded directly from their original checkpoints.
+
+For both CIFAR-100 models we checked all labels and input batches in the saved class order, compared GPU scores on one image per class and ran the full evaluation above.
 
 ## Acknowledgements
 

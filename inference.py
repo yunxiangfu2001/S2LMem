@@ -64,14 +64,14 @@ def predict(name, paths, image=None, device="cpu"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", choices=sorted(MODELS), required=True)
-    parser.add_argument("--checkpoint", type=Path, nargs="+", required=True, help="One export or two parts")
+    parser.add_argument("--checkpoint", type=Path, nargs="+", required=True, help="One flat checkpoint or both parts of an inference export")
     parser.add_argument("--device", default="cpu", help="cpu or cuda:0")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--check", action="store_true", help="Check with a synthetic input")
     mode.add_argument("--image", type=Path, help="Classify a local image")
     args = parser.parse_args()
     if len(args.checkpoint) not in (1, 2):
-        parser.error("Supply one inference export or its two weight files.")
+        parser.error("Supply one flat checkpoint or two disjoint parts.")
     try:
         print(json.dumps(predict(args.run, args.checkpoint, args.image, args.device), indent=2))
     except (OSError, ValueError, RuntimeError) as exc:

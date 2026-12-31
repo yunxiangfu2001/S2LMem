@@ -1,4 +1,4 @@
-"""Offline loading of local inference exports. No downloads or partial loads."""
+"""Offline loading of archived models and inference exports."""
 
 import hashlib
 import json
@@ -51,11 +51,30 @@ def class_order(spec):
     return labels
 
 
+def inference_tensors(state, spec):
+    """Recognize the two training-only matrices in original analytical checkpoints."""
+    extra = {"R", "normal_fc.weight"}
+    if spec["architecture"] != "analytical" or not extra.intersection(state):
+        return state
+    width = 16384
+    if (
+        not extra.issubset(state)
+        or state["R"].shape != (width, width)
+        or state["R"].dtype != torch.float64
+        or state["normal_fc.weight"].shape != (spec["classes"], width)
+        or state["normal_fc.weight"].dtype != torch.float32
+    ):
+        raise ValueError("Unexpected analytical training tensors")
+    # Neither the inverse covariance nor the training head participates in inference.
+    # The caller still verifies every remaining tensor against the selected run.
+    return {key: value for key, value in state.items() if key not in extra}
+
+
 def load_model(name, paths, device="cpu"):
-    """Load one flat state or its two disjoint shared and run-specific parts."""
+    """Load a flat checkpoint or the two disjoint parts of an inference export."""
     spec = MODELS[name]
     labels = class_order(spec)
-    state = read_state(paths)
+    state = inference_tensors(read_state(paths), spec)
     if len(state) != spec["tensor_count"] or tensor_fingerprint(state) != spec["inference_sha256"]:
         raise ValueError(f"Checkpoint tensors do not match the selected run: {name}")
     if spec["architecture"] == "care":
