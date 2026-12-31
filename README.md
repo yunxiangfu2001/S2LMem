@@ -9,18 +9,16 @@ S2LMem uses short-term memory to learn new classes and long-term memory to retai
 
 ## Checkpoint-backed inference
 
-This initial PyTorch release supports **11 archived inference checkpoints**. The experiments used the earlier project name **PIN** and retrieved 32 values per token. The paper's main experiments use 16. The diagram shows the full method, including training. This release covers inference only.
+This release supports **27 archived checkpoints** from the earlier PIN experiments. Of these, 26 retrieve 32 values per token and one is a memory-disabled control. The paper's main experiments use 16. The diagram shows the complete method, including training. The code here covers inference and evaluation.
 
-| Dataset | Tasks | Memory layout | Example run ID |
-| --- | ---: | --- | --- |
-| ImageNet-A | 50 | 12 independent banks | `pure_pin/12bank_ina4_ham_s1993` |
-| ImageNet-R | 50 | 12 independent banks | `pure_pin/12bank_inr4_ham_s1993` |
-| ObjectNet | 50 | 12 independent banks | `pure_pin/12bank_obj4_ham_s1993` |
-| OmniBenchmark-1K | 100 | One shared bank, three input reads | `pure_pin/obv2_inc10_ham_s1993` |
-| OmniBenchmark-1K | 301 | One shared bank, three input reads | `pure_pin/obv2_b100inc3_freeze_s1993` |
-| OmniBenchmark-1K | 301 | One shared bank, three output reads | `pin_min/omnibenchmarkv2_b100inc3_s1993` |
+| Model family | Datasets | Tasks | Checkpoints |
+| --- | --- | --- | ---: |
+| CARE with shared memory | CIFAR-100, ImageNet-A, ImageNet-R, ObjectNet, OmniBenchmark, OmniBenchmark-1K | 10–301 | 15 |
+| CARE control without memory | OmniBenchmark-1K | 301 | 1 |
+| Analytical classifier with independent banks | ImageNet-A, ImageNet-R, ObjectNet | 50 | 3 |
+| Analytical classifier with a shared bank | OmniBenchmark-1K | 100, 301 | 8 |
 
-The [model index](checkpoints/models.json) includes every supported run and its tensor fingerprint. The three-read models use zero-based blocks 3, 7 and 11. The archived `pin_min` model uses the analytical classifier without MiN task-specific adapters.
+See the [run list](checkpoints/README.md) for the exact model IDs, memory layouts and evaluation modes. The [model index](checkpoints/models.json) contains the tensor fingerprints and class-order checksums.
 
 ## Installation
 
@@ -30,6 +28,8 @@ Use Python 3.10–3.12. For CPU inference on Linux or Windows, run the following
 python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
 ```
+
+Run the offline tests with `python -m unittest discover -s tests`. They use synthetic inputs and do not require checkpoints.
 
 ## Inference
 
@@ -47,7 +47,27 @@ python inference.py --run pure_pin/obv2_inc10_ham_s1993 --checkpoint /path/to/mo
 python inference.py --run pure_pin/obv2_inc10_ham_s1993 --checkpoint /path/to/model.pth --image /path/to/image.jpg
 ```
 
-The loader checks the model fingerprint and class order, restores every parameter strictly and rejects mismatched files. The `--check` command also runs one synthetic input and checks the shape and finiteness of the scores. It does not measure benchmark accuracy.
+The loader checks tensor contents and the class order before strictly restoring the network. `--check` runs a synthetic input, checks for finite scores and reports the stored protection masks for each active bank. The five scores from `--image` are ranking scores and may exceed one.
+
+## CIFAR-100 evaluation
+
+These archived CARE models use a shared bank at zero-based blocks 3, 7 and 11 and task-specific adapters in the other nine blocks. The table gives final accuracy on all 10,000 test images in the reference evaluation.
+
+| Run ID | Tasks | Correct | Top-1 | Top-5 |
+| --- | ---: | ---: | ---: | ---: |
+| `pin_care/cifar100_inc10_s1993` | 10 | 9,255 | 92.55% | 99.24% |
+| `pin_care/cifar100_inc5_s1993` | 20 | 9,210 | 92.10% | 99.23% |
+
+Use a local CIFAR-100 Python distribution with `cifar-100-python/` under the data root. The evaluator checks the saved class order, runs an initial prediction and one additional pass per task, and reports final top-1 and top-5 accuracy. With a CUDA build of PyTorch, add `--device cuda:0` to use the GPU.
+
+```shell
+python evaluate_cifar.py --run pin_care/cifar100_inc10_s1993 --checkpoint /path/to/10-task-model.pth --data-root /path/to/data
+python evaluate_cifar.py --run pin_care/cifar100_inc5_s1993 --checkpoint /path/to/20-task-model.pth --data-root /path/to/data
+```
+
+## Verification
+
+For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 27 comparisons matched exactly on CPU. For both CIFAR-100 models we also checked the order and labels of all 10,000 images and compared GPU scores on one image per class. These checks cover the listed inference configurations.
 
 ## Acknowledgements
 

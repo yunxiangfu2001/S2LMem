@@ -223,5 +223,341 @@
     "tensor_count": 171,
     "inference_sha256": "8d35b570e7880b99d932eaf5dcfb1133da7e857ce9a65511c62533a2c66973fe",
     "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/cifar100_inc10_s1993": {
+    "dataset": "cifar224",
+    "tasks": 10,
+    "classes": 100,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 10,
+    "increment": 10,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 1478,
+    "inference_sha256": "2bd33261af68964be8a8a2811d9582d1ae0033094a84f900bd9e81782378309d",
+    "class_order_sha256": "7690c62ed9a2ca549b4edecad9033b3ddb612c15a0cb34203d2ebfa24d78c025"
+  },
+  "pin_care/cifar100_inc5_s1993": {
+    "dataset": "cifar224",
+    "tasks": 20,
+    "classes": 100,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 5,
+    "increment": 5,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 2658,
+    "inference_sha256": "cb017fb79c21487356e3279a65da877122f3e3ba0dad50b814928883d79baef3",
+    "class_order_sha256": "7690c62ed9a2ca549b4edecad9033b3ddb612c15a0cb34203d2ebfa24d78c025"
+  },
+  "pin_care/imageneta_inc20_s1993": {
+    "dataset": "imageneta",
+    "tasks": 10,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 20,
+    "increment": 20,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 1478,
+    "inference_sha256": "3b5842f9a5a569da490a0a90f36fb2dfcb6404ba966bb533a5d7f5ccb7706ad6",
+    "class_order_sha256": "bc2aa1d5f6ccc5cd89fe59c617af104eee603e3479fa81a1375b466607a77817"
+  },
+  "pin_care/imageneta_inc4_s1993": {
+    "dataset": "imageneta",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 4,
+    "increment": 4,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 6198,
+    "inference_sha256": "a600094586c73e0f268f445f12fa9ce219b89f5fc8418e739b56ad8785924385",
+    "class_order_sha256": "bc2aa1d5f6ccc5cd89fe59c617af104eee603e3479fa81a1375b466607a77817"
+  },
+  "pin_care/imagenetr_inc10_s1993": {
+    "dataset": "imagenetr",
+    "tasks": 20,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 10,
+    "increment": 10,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 2658,
+    "inference_sha256": "6a0abe7d1126573e9eaa1c170e70791934e070dea1d228ff97049ff12a393db9",
+    "class_order_sha256": "34ab67fe8eceb01e18940bfdc42f2768a2a17aefae273b570ca92c5fb75bbf64"
+  },
+  "pin_care/imagenetr_inc20_s1993": {
+    "dataset": "imagenetr",
+    "tasks": 10,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 20,
+    "increment": 20,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 1478,
+    "inference_sha256": "09395bcc3428f123279ea09ed1c2b23faa0f1249c6c2f97c4c0248ee4fcbb3d5",
+    "class_order_sha256": "34ab67fe8eceb01e18940bfdc42f2768a2a17aefae273b570ca92c5fb75bbf64"
+  },
+  "pin_care/imagenetr_inc4_s1993": {
+    "dataset": "imagenetr",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 4,
+    "increment": 4,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 6198,
+    "inference_sha256": "c64cae8f1b324cdeca7d0971a04711f0472d571db5434be71902579d40e8d6bc",
+    "class_order_sha256": "34ab67fe8eceb01e18940bfdc42f2768a2a17aefae273b570ca92c5fb75bbf64"
+  },
+  "pin_care/objectnet_inc10_s1993": {
+    "dataset": "objectnet",
+    "tasks": 20,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 10,
+    "increment": 10,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 2658,
+    "inference_sha256": "66ba8c096757f0cc52b18239cd0dbdf35be233875db260be23db4b7259f9a5a1",
+    "class_order_sha256": "40ccb9324f82bf03e191ada5c97873b3879012aff68167e356d5d1a317fe3d61"
+  },
+  "pin_care/objectnet_inc4_s1993": {
+    "dataset": "objectnet",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 4,
+    "increment": 4,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 6198,
+    "inference_sha256": "cd63cede6de7db97415256b146a0788794080a9427a47ef5f22a99f6510f49f1",
+    "class_order_sha256": "40ccb9324f82bf03e191ada5c97873b3879012aff68167e356d5d1a317fe3d61"
+  },
+  "pin_care/omnibenchmark_inc5_s1993": {
+    "dataset": "omnibenchmark",
+    "tasks": 60,
+    "classes": 300,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 5,
+    "increment": 5,
+    "iterative": true,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 7378,
+    "inference_sha256": "08540e5e7d03f47151787bbc8b074e6f851196efd66dc445e0a9b261d960ee68",
+    "class_order_sha256": "193e3dcb04464662090c38341d5449d9a458e3078f6435568b31bc95a4bce429"
+  },
+  "pin_care/omnibenchmarkv2_b100inc6_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 151,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 100,
+    "increment": 6,
+    "iterative": false,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 18116,
+    "inference_sha256": "ad113e5a5fba97464dd2b2988c9884faf30ad6bea6bba93f7cf4fa84a461eda7",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/omnibenchmarkv2_inc10_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 100,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 10,
+    "increment": 10,
+    "iterative": false,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 12098,
+    "inference_sha256": "432e1ef04e03c3eb8ea6954070e08767e3aae07614fdf0b986d5a482af91e9f9",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/omnibenchmarkv2_inc5_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 200,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 5,
+    "increment": 5,
+    "iterative": false,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 23898,
+    "inference_sha256": "b491af414aa182307ba8d992e20194b12c09c7de78ad0c9269341e5a1beb0487",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/t301_suite/t301_ablate_keys32_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 100,
+    "increment": 3,
+    "iterative": false,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 32,
+    "scale": 0.1,
+    "tensor_count": 35816,
+    "inference_sha256": "515fd122bc569a99ffc857c89027524f8343334ca122bd7f198a88e11905e9f0",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/t301_suite/t301_ablate_unrestricted_noHAM_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 100,
+    "increment": 3,
+    "iterative": false,
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "disabled": [],
+    "keys_per_axis": 64,
+    "scale": 0.1,
+    "tensor_count": 35816,
+    "inference_sha256": "bc68f3365203d9d3616cea7243754cfdb2401d36c4e4afcb33ca5f95a300d48e",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pin_care/t301_suite/t301_control_pin_off_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "care",
+    "initial": 100,
+    "increment": 3,
+    "iterative": false,
+    "blocks": [],
+    "disabled": [
+      3,
+      7,
+      11
+    ],
+    "keys_per_axis": null,
+    "scale": null,
+    "tensor_count": 35805,
+    "inference_sha256": "d3a21dde339148f0edab19a1e1cce3de1e8e8c12d5d6ee833d25564ef7729967",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
   }
 }

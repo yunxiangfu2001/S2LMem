@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-from . import analytical
+from . import analytical, care
 
 ROOT = Path(__file__).resolve().parents[1] / "checkpoints"
 MODELS = json.loads((ROOT / "models.json").read_text(encoding="utf-8"))
@@ -58,6 +58,11 @@ def load_model(name, paths, device="cpu"):
     state = read_state(paths)
     if len(state) != spec["tensor_count"] or tensor_fingerprint(state) != spec["inference_sha256"]:
         raise ValueError(f"Checkpoint tensors do not match the selected run: {name}")
-    model = analytical.build(spec, state)
+    if spec["architecture"] == "care":
+        model = care.build(spec)
+    elif spec["architecture"] == "analytical":
+        model = analytical.build(spec, state)
+    else:
+        raise ValueError("Unknown architecture")
     model.load_state_dict(state, strict=True, assign=True)
     return model.requires_grad_(False).to(device).eval(), labels

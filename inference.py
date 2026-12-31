@@ -12,15 +12,21 @@ from torchvision.transforms import InterpolationMode
 from s2lmem.checkpoints import MODELS, load_model
 
 
-def preprocess(image):
-    transform = transforms.Compose([
-        transforms.Resize((224, 224), interpolation=InterpolationMode.BICUBIC),
-        transforms.Resize(256, interpolation=InterpolationMode.BICUBIC),
+def image_transform(spec):
+    """The archived CARE and analytical evaluators use different input pipelines."""
+    bicubic = InterpolationMode.BICUBIC
+    analytical = spec["architecture"] == "analytical"
+    steps = []
+    if analytical:
+        steps.append(transforms.Resize((224, 224), interpolation=bicubic))
+    steps.extend([
+        transforms.Resize(256, interpolation=bicubic),
         transforms.CenterCrop(224),
         transforms.ToTensor(),
-        transforms.Normalize((0.5,) * 3, (0.5,) * 3),
     ])
-    return transform(image.convert("RGB"))
+    if analytical or spec["dataset"] in {"imageneta", "cifar224"}:
+        steps.append(transforms.Normalize((0.5,) * 3, (0.5,) * 3))
+    return transforms.Compose(steps)
 
 
 @torch.inference_mode()
@@ -30,13 +36,22 @@ def predict(name, paths, image=None, device="cpu"):
         batch = torch.zeros(1, 3, 224, 224)
     else:
         with Image.open(image) as source:
-            batch = preprocess(source).unsqueeze(0)
+            batch = image_transform(MODELS[name])(source.convert("RGB")).unsqueeze(0)
     scores = model(batch.to(device))
     if scores.shape != (1, len(labels)) or not torch.isfinite(scores).all():
         raise ValueError("Unexpected output shape or non-finite scores")
     result = {"run": name, "tasks": MODELS[name]["tasks"], "classes": len(labels)}
     if image is None:
         result["check"] = "verified tensors, strict load and finite forward pass"
+        backbone = model.backbone
+        spec = MODELS[name]
+        if spec.get("independent"):
+            banks = backbone.shared_memory_pools
+        elif spec["blocks"]:
+            banks = [backbone.shared_memory_pool]
+        else:
+            banks = []
+        result["memory_banks"] = [bank.protection_counts() for bank in banks]
     else:
         values, indices = scores[0].topk(5)
         result["predictions"] = [

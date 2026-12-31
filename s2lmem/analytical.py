@@ -10,34 +10,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-
-class MemoryBank(nn.Module):
-    """Retrieve the top 32 values from a factored 64 x 64 table."""
-
-    def __init__(self, width=768):
-        super().__init__()
-        self.keys = nn.Parameter(torch.empty(128, 384))
-        self.values = nn.EmbeddingBag(4096, 384, mode="sum")
-        self.shared_query_proj = nn.Linear(width, 768)
-        self.shared_value_proj_linear = nn.Linear(384, width)
-        # The archived state includes consolidation masks even at inference.
-        self.register_buffer("protected_key_mask", torch.zeros(128, dtype=torch.bool))
-        self.register_buffer("protected_value_mask", torch.zeros(4096, dtype=torch.bool))
-
-    def addresses(self, tokens):
-        k, n = 32, 64
-        row, col = self.shared_query_proj(tokens).chunk(2, dim=-1)
-        rscore, ri = (row @ self.keys[:n].T).topk(k)
-        cscore, ci = (col @ self.keys[n:].T).topk(k)
-        pairs = (rscore.unsqueeze(-1) + cscore.unsqueeze(-2)).flatten(-2)
-        scores, best = pairs.topk(k)
-        ids = ri.gather(-1, best // k) * n + ci.gather(-1, best % k)
-        return scores.softmax(-1, dtype=torch.float32), ids
-
-    def forward(self, x):
-        scores, ids = self.addresses(x.flatten(0, 1))
-        values = self.values(ids, per_sample_weights=scores)
-        return self.shared_value_proj_linear(values).view_as(x)
+from .memory import MemoryBank
 
 
 class LayerScale(nn.Module):
