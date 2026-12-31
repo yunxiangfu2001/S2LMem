@@ -1,0 +1,227 @@
+{
+  "pin_min/omnibenchmarkv2_b100inc3_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "output",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": null,
+    "tensor_count": 166,
+    "inference_sha256": "cf37ab2d1c2f5babe3788b2116b0a86bbb88ab8300f4ced9fbd54bf9c81800ab",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/12bank_ina4_ham_s1993": {
+    "dataset": "imageneta",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "independent": true,
+    "scale": 0.1,
+    "tensor_count": 268,
+    "inference_sha256": "0bfe5e4d6aa6f1ae7aa9c45681583a57acd1a05fc4bf0dda15bed6f8ef98b1d2",
+    "class_order_sha256": "bc2aa1d5f6ccc5cd89fe59c617af104eee603e3479fa81a1375b466607a77817"
+  },
+  "pure_pin/12bank_inr4_ham_s1993": {
+    "dataset": "imagenetr",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "independent": true,
+    "scale": 0.1,
+    "tensor_count": 268,
+    "inference_sha256": "473d2f12a9c9ddd9fae031a020aa43d65eaa5c054064a88096f01d94df4798c8",
+    "class_order_sha256": "34ab67fe8eceb01e18940bfdc42f2768a2a17aefae273b570ca92c5fb75bbf64"
+  },
+  "pure_pin/12bank_obj4_ham_s1993": {
+    "dataset": "objectnet",
+    "tasks": 50,
+    "classes": 200,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "independent": true,
+    "scale": 0.1,
+    "tensor_count": 268,
+    "inference_sha256": "bf4a6f6cca5c750ad1be4e13806c1d6850f15beadc3440593a5e103a10db2f40",
+    "class_order_sha256": "40ccb9324f82bf03e191ada5c97873b3879012aff68167e356d5d1a317fe3d61"
+  },
+  "pure_pin/obv2_b100inc3_freeze_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "dee053e2d2c086bc74451b68a44a64069b40b38afad600f558d0e4fc0099fd3a",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_b100inc3_uniform_a01_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "143a59a23e156cd4fe330a6e1e03cc8e6485305fa9f45347304087ca288a1349",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_b100inc3_uniform_a025_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "fbbfe3849d3b81545d678f06340b3ed2797c7ec1ef92af318af9e8ca0a4fe317",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_b100inc3_uniform_a05_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "ca8489bd8848de0b2e634c694aa72243715f735180d0fea2f54459d4a7a5b90d",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_b100inc3_uniform_a075_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "5675fe4e1367af96b8c5977a739720538c7b1e2031f1a657e48223b6454b0ede",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_b100inc3_unrestricted_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 301,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "d106144a2e7a96567ab12d1d26b09791dd2f24e8249a61d70e0234af54193254",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  },
+  "pure_pin/obv2_inc10_ham_s1993": {
+    "dataset": "omnibenchmarkv2",
+    "tasks": 100,
+    "classes": 1000,
+    "seed": 1993,
+    "architecture": "analytical",
+    "query": "input",
+    "blocks": [
+      3,
+      7,
+      11
+    ],
+    "independent": false,
+    "scale": 0.1,
+    "tensor_count": 171,
+    "inference_sha256": "8d35b570e7880b99d932eaf5dcfb1133da7e857ce9a65511c62533a2c66973fe",
+    "class_order_sha256": "9562588c2b6a2cf6373929b3bd96bb83a4f4c3de8b5effc7143e9c7562753e21"
+  }
+}

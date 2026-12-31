@@ -1,0 +1,6 @@
+# For CUDA, install a matching torch / torchvision pair before this file.
+torch==2.7.1
+torchvision==0.22.1
+timm==1.0.24
+numpy==1.26.4
+Pillow>=10.4,<13
