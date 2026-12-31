@@ -9,7 +9,7 @@ S2LMem uses short-term memory to learn new classes and long-term memory to retai
 
 ## Checkpoint-backed inference
 
-This release supports **27 archived checkpoints** from the earlier PIN experiments. Of these, 26 retrieve 32 values per token and one is a memory-disabled control. The paper's main experiments use 16. The diagram shows the complete method, including training. The code here covers inference and evaluation.
+This release supports **27 archived checkpoints** from the earlier PIN experiments. Of these, 26 retrieve 32 values per token and one is a memory-disabled control. The paper's main experiments use 16. The diagram shows the complete method, including training. The code covers inference, evaluation and replay of protected key selections.
 
 | Model family | Datasets | Tasks | Checkpoints |
 | --- | --- | --- | ---: |
@@ -51,7 +51,7 @@ The loader checks tensor contents and the class order before strictly restoring 
 
 ## CIFAR-100 evaluation
 
-These archived CARE models use a shared bank at zero-based blocks 3, 7 and 11 and task-specific adapters in the other nine blocks. The table gives final accuracy on all 10,000 test images in the reference evaluation.
+These archived CARE models use a shared bank at zero-based blocks 3, 7 and 11 and task-specific adapters in the other nine blocks. We evaluated each checkpoint on all 10,000 test images. Overall top-1, top-5 and all 30 per-task top-1 scores matched the reference evaluation.
 
 | Run ID | Tasks | Correct | Top-1 | Top-5 |
 | --- | ---: | ---: | ---: | ---: |
@@ -65,9 +65,19 @@ python evaluate_cifar.py --run pin_care/cifar100_inc10_s1993 --checkpoint /path/
 python evaluate_cifar.py --run pin_care/cifar100_inc5_s1993 --checkpoint /path/to/20-task-model.pth --data-root /path/to/data
 ```
 
+## Checking stable long-term consolidation
+
+For [19 archived runs](checkpoints/protection.json), the training logs record two selected half-keys per bank after each task. With the matching log and weights, you can reconstruct the protected set and compare every bit of the final key and value masks with the checkpoint.
+
+```shell
+python verify_protection.py --run pin_min/omnibenchmarkv2_b100inc3_s1993 --checkpoint /path/to/model.pth --log /path/to/training.log
+```
+
+The [replay](verify_protection.py) checks the order and identity of the recorded selections. It reproduced all 52 active banks across 3,253 updates. It takes the selected keys as input. The original retrieval counts and numerical weight updates are outside the scope of this check.
+
 ## Verification
 
-For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 27 comparisons matched exactly on CPU. For both CIFAR-100 models we also checked the order and labels of all 10,000 images and compared GPU scores on one image per class. These checks cover the listed inference configurations.
+For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 27 comparisons matched exactly on CPU. For both CIFAR-100 models we checked all labels and input batches in the saved class order, compared GPU scores on one image per class and ran the full evaluation above.
 
 ## Acknowledgements
 

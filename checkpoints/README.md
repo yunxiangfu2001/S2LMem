@@ -53,6 +53,14 @@ The three 301-task CARE entries are controls. `ablate_keys32` uses a 32 × 32 ta
 python inference.py --run pin_min/omnibenchmarkv2_b100inc3_s1993 --checkpoint /path/to/model.pth --check
 ```
 
-For this checkpoint the saved mask marks nine rows and nine columns in a 64 × 64 table. Counting their union gives 1,071 associated values and 3,025 unrestricted values. The command checks the value mask against the row and column masks for each active bank. The final masks describe the last task only.
+For this checkpoint the saved mask marks nine rows and nine columns in a 64 × 64 table. Counting their union gives 1,071 associated values and 3,025 unrestricted values. The command checks the value mask against the row and column masks for each active bank. The checkpoint stores the accumulated masks after the final task.
+
+### Replaying the protected set
+
+`verify_protection.py` reads the original training log locally. Each update adds two half-keys to the current set. Selecting row *i* protects all values in that row. Selecting column *j* protects all values in that column. Their intersection counts once. The [update function](../s2lmem/protection.py) returns a new pair of masks and preserves the previous state.
+
+The [selection index](protection.json) covers 14 CARE runs and five analytical runs with complete selection histories. Each SHA-256 digest covers a compact JSON array of `[task, bank, rows, columns]` records with zero-based indices in log order. The replay checks those selections, the intermediate counts where recorded, and both final masks for every active bank. The output field `last_value_growth_task` counts tasks starting at one.
+
+For `pin_min/omnibenchmarkv2_b100inc3_s1993`, the last increase occurred at task 161. The mask still covered 1,071 values after task 301. The logs and weights remain local.
 
 [Back to the inference instructions](../README.md#inference)

@@ -1,0 +1,21 @@
+{
+  "pin_care/cifar100_inc10_s1993": "cbfa888c5da647d0b884ff251ef3eee4988ad6104d13fd67edaa675991ca487c",
+  "pin_care/cifar100_inc5_s1993": "e6108566d440a1ea209af422a5427eb9a4eedd34fbb93884b7bcdb4fea9c296d",
+  "pin_care/imageneta_inc20_s1993": "fc4655db48fae798daa21843f70b33a1007a626e62ef1a554172c710471406e0",
+  "pin_care/imageneta_inc4_s1993": "9f8a9185fbc4206f765e4801253791c5ab6bc807d35b72d9260c051850a67ddd",
+  "pin_care/imagenetr_inc10_s1993": "59f6663497889fb0dc75e434c099cdbe862058a0de81d00e41ae096de96e7696",
+  "pin_care/imagenetr_inc20_s1993": "0ef10fe5132d0a2c6a8718bf5a0281d4ca4be9a81f6c6e90a5c109acf385eb55",
+  "pin_care/imagenetr_inc4_s1993": "24fc07293a03454e5e2b7eb8bbc2ff6684eee712706ce9d5da71634a559bd546",
+  "pin_care/objectnet_inc10_s1993": "b42632fef8f15ca261e50344f48f8bc4571d30ad52bf945d054b681727561d79",
+  "pin_care/objectnet_inc4_s1993": "fbbe7aadcb6dccbbe58b69c026475a8b9cb15d8c2d86e8f020c39fa769053599",
+  "pin_care/omnibenchmark_inc5_s1993": "50152e6f64ee43ef89e7668f811c728eda595896bdbc762bfc9a226d4ae8a0fb",
+  "pin_care/omnibenchmarkv2_b100inc6_s1993": "8eb988852668c8e133f44c5dd4700b06bae40fb76784b6e8aac00319657905b7",
+  "pin_care/omnibenchmarkv2_inc10_s1993": "4b58b8519aa9df19850bc586c8db27d05589faf3913e73f1ba8a67e168ecc63e",
+  "pin_care/omnibenchmarkv2_inc5_s1993": "1e790b56795832aea84fa8309714d50f82e1bdac195a7d552fec7fdaceaa6c35",
+  "pin_care/t301_suite/t301_ablate_keys32_s1993": "74d467ab609090a49183907c953ca94d300dc75b9ea5448dab1489fdb996af01",
+  "pin_min/omnibenchmarkv2_b100inc3_s1993": "38646878828edf409cf09275049cbfb8fdc34fe37705a8eb30778f543154eaac",
+  "pure_pin/12bank_ina4_ham_s1993": "88c068fb042d2cb118773afc55f779fab6f975bd51f8da4fb6856f7f243bac7a",
+  "pure_pin/12bank_inr4_ham_s1993": "3efbd694c4cd2272b0618e2b2feb01c8fc6472d43e6bde5c2e2874fd6a10641a",
+  "pure_pin/12bank_obj4_ham_s1993": "942674b2bc0ee91a8c7cc1f7f5828a976e98e07559f9e1f6f00fdacf6e213509",
+  "pure_pin/obv2_inc10_ham_s1993": "85afe58e94c129af8c0050a783b6159fac7e21f8213f47ed440ec79128350650"
+}
