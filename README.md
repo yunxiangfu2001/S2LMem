@@ -87,6 +87,8 @@ For both CIFAR-100 models we checked all labels and input batches in the saved c
 
 ## Acknowledgements
 
+We thank the authors of [CaRE](https://github.com/LMMMEng/CaRE), [TUNA](https://github.com/LAMDA-CL/ICCV2025-TUNA), [MiN](https://github.com/ASCIIJK/MiN-NeurIPS2025), [Memory Layers at Scale](https://github.com/facebookresearch/memory), [timm](https://github.com/huggingface/pytorch-image-models), [PyCIL](https://github.com/LAMDA-CL/PyCIL), and [PILOT](https://github.com/LAMDA-CL/LAMDA-PILOT) for sharing their work.
+
 See [third-party credits and licenses](THIRD_PARTY.md) for the projects behind the implementation.
 
 ## Citation
