@@ -20,7 +20,7 @@ This release supports **30 archived checkpoints** from the earlier PIN experimen
 | Analytical classifier with independent banks | ImageNet-A, ImageNet-R, ObjectNet | 50 | 3 |
 | Analytical classifier with a shared bank | OmniBenchmark-1K | 100, 301 | 11 |
 
-See the [run list](checkpoints/README.md) for the exact model IDs, memory layouts and evaluation modes. The [model index](checkpoints/models.json) contains the tensor fingerprints and class-order checksums.
+See the [run list](checkpoints/README.md) for the exact model IDs, memory layouts and full test results. The [model index](checkpoints/models.json) contains the tensor fingerprints and class-order checksums.
 
 ## Installation
 
@@ -50,6 +50,18 @@ python inference.py --run pure_pin/obv2_inc10_ham_s1993 --checkpoint /path/to/mo
 ```
 
 The loader checks tensor contents and the class order before strictly restoring the network. `--check` runs a synthetic input, checks for finite scores and reports the stored protection masks for each active bank. The five scores from `--image` are ranking scores and may exceed one.
+
+## ImageFolder evaluation
+
+Use [evaluate_folder.py](evaluate_folder.py) for the 28 checkpoints on ImageNet-A, ImageNet-R, ObjectNet, OmniBenchmark and OmniBenchmark-1K. Point `--test-root` at the archived test split with one folder per class. For example, to evaluate the 100-task analytical model on OmniBenchmark-1K, run
+
+```shell
+python evaluate_folder.py --run pure_pin/obv2_inc10_ham_s1993 --checkpoint /path/to/model.pth --test-root /path/to/test --batch-size 128 --device cuda:0
+```
+
+This example requires a CUDA build of PyTorch. For CPU evaluation, omit `--device cuda:0` and use a smaller batch if needed. The [run list](checkpoints/README.md) gives the batch size, number correct and measured final top-1 accuracy for each model.
+
+The evaluator checks the class folders, image counts and relative filenames, then maps the targets to the checkpoint’s class order. This check cannot detect changes to the pixels inside a file. The reported accuracy is the fraction of test images classified correctly after the final task.
 
 ## CIFAR-100 evaluation
 
@@ -81,9 +93,11 @@ Both sources reproduced the final key and value masks in all 52 active banks acr
 
 ## Verification
 
-For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 30 comparisons matched exactly on CPU. The 11 analytical runs with split exports also gave identical scores when loaded directly from their original checkpoints.
+For every model in the index, we checked the tensor fingerprint, loaded all weights strictly and compared the output scores with the reference implementation on the same generated image. All 30 comparisons matched exactly on CPU. The 11 analytical runs from the initial export also gave identical scores when loaded directly from their original checkpoints.
 
 For both CIFAR-100 models we checked all labels and input batches in the saved class order, compared GPU scores on one image per class and ran the full evaluation above.
+
+Across all six datasets, **29 of 30** measured final top-1 scores matched the archived training logs. The exception was `pin_min/omnibenchmarkv2_b100inc3_s1993`. The original evaluator and this release produced identical scores for every image on a paired run, with 13,211 of 19,849 correct (66.56%). The historical log reports 66.55%. The reason for the difference is unknown.
 
 ## Acknowledgements
 
