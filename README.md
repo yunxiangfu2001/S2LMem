@@ -94,8 +94,8 @@ See [third-party credits and licenses](THIRD_PARTY.md) for the projects behind t
 If you use S2LMem in your research, please cite our AAAI 2027 paper.
 
 ```bibtex
-@inproceedings{S2LMem,
-  title     = {{S2LMem}: Brain-Inspired Short- and Long-Term Memory for Continual Learning over Long Task Sequences},
+@inproceedings{S2LMem2027,
+  title     = {S2LMem: Brain-Inspired Short- and Long-Term Memory for Continual Learning over Long Task Sequences},
   author    = {Yunxiang Fu and Meng Lou and Yizhou Yu},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
