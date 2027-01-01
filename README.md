@@ -67,13 +67,15 @@ python evaluate_cifar.py --run pin_care/cifar100_inc5_s1993 --checkpoint /path/t
 
 ## Checking stable long-term consolidation
 
-For [19 archived runs](checkpoints/protection.json), the training logs record two selected half-keys per bank after each task. With the matching log and weights, you can reconstruct the protected set and compare every bit of the final key and value masks with the checkpoint.
+After each task, S2LMem protects two frequently retrieved half-keys per bank and the values they address. For [19 archived runs](checkpoints/protection.json), you can reconstruct this set from the original per-task files or a training log.
 
 ```shell
-python verify_protection.py --run pin_min/omnibenchmarkv2_b100inc3_s1993 --checkpoint /path/to/model.pth --log /path/to/training.log
+python verify_protection.py --run pin_min/omnibenchmarkv2_b100inc3_s1993 --checkpoint /path/to/model.pth --records /path/to/halfkey_protection
 ```
 
-The [replay](verify_protection.py) checks the order and identity of the recorded selections. It reproduced all 52 active banks across 3,253 updates. It takes the selected keys as input. The original retrieval counts and numerical weight updates are outside the scope of this check.
+For 15 runs, the [replay](verify_protection.py) recomputes both selections from the row and column retrieval counts. Four pure models saved only the selected indices. To use a log instead, replace `--records /path/to/halfkey_protection` with `--log /path/to/training.log`.
+
+Both sources reproduced the final key and value masks in all 52 active banks across 3,253 updates. This check covers the [selection rule and protected set](checkpoints/README.md#replaying-the-protected-set). It does not verify the numerical updates to the weights.
 
 ## Verification
 

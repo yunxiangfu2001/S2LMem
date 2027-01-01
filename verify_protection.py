@@ -10,8 +10,10 @@ import torch
 
 from s2lmem.checkpoints import MODELS, ROOT, load_model
 from s2lmem.protection import update_protection
+from s2lmem.records import from_counts, from_indices
 
 TRACES = json.loads((ROOT / "protection.json").read_text(encoding="utf-8"))
+COUNTS = json.loads((ROOT / "retrieval.json").read_text(encoding="utf-8"))
 SHARED = re.compile(
     r"task(\d+) axis=either: current_rows=(\[[\d, ]*\]) current_cols=(\[[\d, ]*\]) "
     r"hist_rows=(\d+) hist_cols=(\d+) hist_values=(\d+) ema_values=(\d+) new_ema_values=(\d+)"
@@ -39,13 +41,18 @@ def selections(lines):
 
 def replay(lines, banks, tasks, expected_digest):
     """Check every task in order, including logged counts where available."""
+    return replay_events(selections(lines), banks, tasks, expected_digest)
+
+
+def replay_events(events, banks, tasks, expected_digest):
+    """Check task order, selected indices and the final masks from either source."""
     if not banks or tasks < 1:
         raise ValueError("Expected at least one active bank and task.")
     keys = [torch.zeros_like(b.protected_key_mask) for b in banks]
     values = [torch.zeros_like(b.protected_value_mask) for b in banks]
     last_growth = [0] * len(banks)
     trace = []
-    for task, bank, rows, cols, counts in selections(lines):
+    for task, bank, rows, cols, counts in events:
         if (task, bank) != divmod(len(trace), len(banks)) or task >= tasks:
             raise ValueError("Missing, duplicated or out-of-order task or bank.")
         trace.append([task, bank, rows, cols])
@@ -73,15 +80,26 @@ def replay(lines, banks, tasks, expected_digest):
     return {"updates": len(trace), "selection_sha256": digest, "banks": summary}
 
 
-def verify(name, paths, log):
+def verify(name, paths, log=None, *, records=None):
+    if (log is None) == (records is None):
+        raise ValueError("Supply either a training log or the directory of per-task records.")
     spec = MODELS[name]
     model, _ = load_model(name, paths, "cpu")
     if spec.get("independent"):
         banks = list(model.backbone.shared_memory_pools)
     else:
         banks = [model.backbone.shared_memory_pool]
-    with Path(log).open(encoding="utf-8-sig") as lines:
-        result = replay(lines, banks, spec["tasks"], TRACES[name])
+    if log is not None:
+        with Path(log).open(encoding="utf-8-sig") as lines:
+            result = replay(lines, banks, spec["tasks"], TRACES[name])
+    else:
+        if name in COUNTS:
+            width = banks[0].protected_key_mask.numel() // 2
+            events = from_counts(records, spec["tasks"], width, COUNTS[name])
+        else:
+            events = from_indices(records, spec["tasks"], len(banks))
+        result = replay_events(events, banks, spec["tasks"], TRACES[name])
+        result["source"] = "retrieval counts" if name in COUNTS else "selected indices"
     return {"run": name, "tasks": spec["tasks"], **result}
 
 
@@ -89,12 +107,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, choices=sorted(TRACES))
     parser.add_argument("--checkpoint", type=Path, nargs="+", required=True)
-    parser.add_argument("--log", type=Path, required=True, help="Local training log with half-key selections")
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--log", type=Path, help="Local training log with half-key selections")
+    source.add_argument("--records", type=Path, help="Directory containing the original per-task .pt files")
     args = parser.parse_args()
     if len(args.checkpoint) not in (1, 2):
         parser.error("Supply one checkpoint file or two disjoint parts.")
     try:
-        result = verify(args.run, args.checkpoint, args.log)
+        result = verify(args.run, args.checkpoint, args.log, records=args.records)
     except (OSError, RuntimeError, ValueError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

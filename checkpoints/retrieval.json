@@ -1,0 +1,17 @@
+{
+  "pin_care/cifar100_inc10_s1993": "f463a9339fd3e9f24706f2ada1a3711ed74249dcbc2d86e820abfa96b7d76561",
+  "pin_care/cifar100_inc5_s1993": "c1bbf02ed77c8e7512e7d3d1e917939f45c9861a49b94de2a71f5ec96efabe1c",
+  "pin_care/imageneta_inc20_s1993": "362ec036bad2f6058a55d0699901fbd9ccdd9e07d4e13c08fdc23aa1bf9bae90",
+  "pin_care/imageneta_inc4_s1993": "f5e0dad7f698b580ce94f60cfa4520f5698170eeef4177fd3ffe31b3d88a144c",
+  "pin_care/imagenetr_inc10_s1993": "c0ce78729db6d88d9bf54fd59667f312f41a06d8f3e081f3d20fe7d38b8c160b",
+  "pin_care/imagenetr_inc20_s1993": "38fcb32477599764999f957a204ffcbdbafd7f0ae7b236b712aeaf128800a556",
+  "pin_care/imagenetr_inc4_s1993": "2654dda0e071dee5f4fb5ec4d9846f8d4b97c72c5bbdf19477a80d119c4c1edb",
+  "pin_care/objectnet_inc10_s1993": "8fa20fc5929bad50b15cdb03f8eeb0c046bb1bef31378120867e5d13bd56f482",
+  "pin_care/objectnet_inc4_s1993": "c89e69c1bee3d0147edbe6a09b836f656f0526e3aabaa27f349f316d92fa0385",
+  "pin_care/omnibenchmark_inc5_s1993": "c0ff853f5a4d0d69b5ab01f28e3d7f4cae13285f59c11930a288a2aeafe6fe18",
+  "pin_care/omnibenchmarkv2_b100inc6_s1993": "d922aca8cf58b1743b3afd8b67b04179502df795fb26acc743ced09e7ff003e7",
+  "pin_care/omnibenchmarkv2_inc10_s1993": "11fdfaff4f2c263d367f73dd3457c063496827dd46be3e8bd61ed23d7651888f",
+  "pin_care/omnibenchmarkv2_inc5_s1993": "ce70e37c24fbfcf930bcfbaee5843beb7c64f4f3899696d2eb7289d0fa6e860d",
+  "pin_care/t301_suite/t301_ablate_keys32_s1993": "4302a5adb7ff513e29fda3cab3316e40cf149dfc99a0430925fa39a245cb7e36",
+  "pin_min/omnibenchmarkv2_b100inc3_s1993": "d7d2af77445e924eeae6f2e08fb5afee9879c2e25dee7281140406079af93c70"
+}

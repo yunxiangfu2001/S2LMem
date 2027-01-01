@@ -70,9 +70,17 @@ For this checkpoint the saved mask marks nine rows and nine columns in a 64 × 6
 
 ### Replaying the protected set
 
-`verify_protection.py` reads the original training log locally. Each update adds two half-keys to the current set. Selecting row *i* protects all values in that row. Selecting column *j* protects all values in that column. Their intersection counts once. The [update function](../s2lmem/protection.py) returns a new pair of masks and preserves the previous state.
+The [replay command](../README.md#checking-stable-long-term-consolidation) accepts a local directory of per-task files or a training log. Each update selects two half-keys. A repeated selection leaves that half-key protected. Selecting row *i* protects all values in that row. Selecting column *j* protects all values in that column. Their intersection counts once. The [update function](../s2lmem/protection.py) returns a new pair of masks and preserves the previous state.
 
-The [selection index](protection.json) covers 14 CARE runs and five analytical runs with complete selection histories. Each SHA-256 digest covers a compact JSON array of `[task, bank, rows, columns]` records with zero-based indices in log order. The replay checks those selections, the intermediate counts where recorded, and both final masks for every active bank. The output field `last_value_growth_task` counts tasks starting at one.
+| Source | Runs | Bank updates | What the verifier reads |
+| --- | ---: | ---: | --- |
+| `--records` for CARE and `pin_min` | 15 | 1,353 | `task0.pt`, `task1.pt`, … with row and column retrieval counts |
+| `--records` for `pure_pin` | 4 | 1,900 | `selection_t0000.pt` or one file per bank, such as `selection_t0000_p0.pt` |
+| `--log` for the same runs | 19 | 3,253 | Selected row and column indices from the training log |
+
+For a run with counts, the two highest counts across both axes determine the selected half-keys. Both can be rows, both can be columns, or one can come from each axis. The [count fingerprints](retrieval.json) cover compact JSON arrays of `[task, row_counts, column_counts]` with integer counts in task order. The verifier rejects ties at either selected rank. None occurred in these runs.
+
+The [selection index](protection.json) covers 14 CARE runs and five analytical runs with complete selection histories. Each SHA-256 digest covers a compact JSON array of `[task, bank, rows, columns]` records with zero-based indices in log order. Both paths check the selections and both final masks for every active bank. The log path also checks intermediate counts where recorded. The output field `last_value_growth_task` counts tasks starting at one.
 
 For `pin_min/omnibenchmarkv2_b100inc3_s1993`, the last increase occurred at task 161. The mask still covered 1,071 values after task 301. The logs and weights remain local.
 
