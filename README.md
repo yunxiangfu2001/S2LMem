@@ -3,6 +3,8 @@
 **Yunxiang Fu, Meng Lou, Yizhou Yu**<br>
 The University of Hong Kong
 
+[Paper](https://arxiv.org/abs/2612.48083)
+
 [Citation](#citation) · [BibTeX](S2LMem.bib)
 
 S2LMem uses short-term memory to learn new classes and long-term memory to retain earlier knowledge. A product-key lookup retrieves a fixed number of values for each token as the number of tasks grows.
