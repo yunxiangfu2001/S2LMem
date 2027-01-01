@@ -3,6 +3,8 @@
 **Yunxiang Fu, Meng Lou, Yizhou Yu**<br>
 The University of Hong Kong
 
+[Paper](https://arxiv.org/pdf/2612.48083) · [arXiv](https://arxiv.org/abs/2612.48083) · [Citation](#citation)
+
 S2LMem uses short-term memory to learn new classes and long-term memory to retain earlier knowledge. A product-key lookup retrieves a fixed number of values for each token as the number of tasks grows.
 
 ![S2LMem insertion, product-key retrieval and stable long-term consolidation](assets/method.png)
@@ -86,3 +88,22 @@ For both CIFAR-100 models we checked all labels and input batches in the saved c
 ## Acknowledgements
 
 See [third-party credits and licenses](THIRD_PARTY.md) for the projects behind the implementation.
+
+## Citation
+
+If you use S2LMem in your research, please cite our [AAAI 2027 paper](https://arxiv.org/abs/2612.48083).
+
+```bibtex
+@inproceedings{S2LMem,
+  title     = {{S2LMem}: Brain-Inspired Short- and Long-Term Memory for Continual Learning over Long Task Sequences},
+  author    = {Yunxiang Fu and Meng Lou and Yizhou Yu},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027},
+  eprint    = {2612.48083},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url       = {https://arxiv.org/abs/2612.48083}
+}
+```
+
+[Download BibTeX](S2LMem.bib) · [Citation metadata](CITATION.cff)
